@@ -1,8 +1,36 @@
-<html>
- <head>
-  <title>babeo.com</title>
- </head> 
- <body>
-  <h1> toi ten la dinh minh tri<h1>
- </body>
-</html>
+class Ticket:
+    created_count = 0
+
+    def __init__(self):
+        Ticket.created_count += 1
+        self.ticket_no = Ticket.created_count
+
+class Student:
+    school = "Trường A"
+
+    def __init__(self, name, score):
+        self.name = name
+        self.score = score
+
+    @classmethod
+    def set_school(cls, name):
+        cls.school = name
+
+    @staticmethod
+    def is_passed(score):
+        if score >= 5 and score <= 10:
+            return True
+        else:
+            return False
+
+ve1 = Ticket()
+ve2 = Ticket()
+print("Vé 1:", ve1.ticket_no)
+print("Vé 2:", ve2.ticket_no)
+print("Tổng số vé:", Ticket.created_count)
+
+lan = Student("Lan", 8)
+Student.set_school("Trường B")
+print("Trường của Lan:", lan.school)
+print("Điểm 8:", Student.is_passed(8))
+print("Điểm 4:", Student.is_passed(4))
